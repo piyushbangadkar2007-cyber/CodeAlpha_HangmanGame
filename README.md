@@ -1,14 +1,30 @@
-Hangman Game
+import random
 
-A simple Hangman Game developed in Python for CodeAlpha Internship.
+words = ["python", "apple", "computer", "india", "college"]
 
-Features
+word = random.choice(words)
+guessed = ["_"] * len(word)
 
-- Random word selection
-- User input handling
-- 6 attempts to guess the word
-- Console-based gameplay
+attempts = 6
 
-Author
+print("Welcome to Hangman")
 
-Piyush Bangadkar
+while attempts > 0 and "_" in guessed:
+    print("\nWord:", " ".join(guessed))
+    print("Attempts Left:", attempts)
+
+    letter = input("Guess a letter: ").lower()
+
+    if letter in word:
+        for i in range(len(word)):
+            if word[i] == letter:
+                guessed[i] = letter
+    else:
+        attempts -= 1
+        print("Wrong Guess!")
+
+if "_" not in guessed:
+    print("\nCongratulations! You guessed:", word)
+else:
+    print("\nGame Over!")
+    print("Correct Word:", word)
